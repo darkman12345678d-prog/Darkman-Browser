@@ -1,14 +1,16 @@
+
 workflows:
   android-debug:
     name: Darkman Browser APK
     max_build_duration: 60
+
     environment:
-      android: latest
       java: 17
+
     scripts:
       - name: Build debug APK
         script: |
-          chmod +x ./gradlew || true
           gradle --no-daemon assembleDebug
+
     artifacts:
       - app/build/outputs/**/*.apk
