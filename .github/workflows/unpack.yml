@@ -1,0 +1,32 @@
+
+name: Extract Browser Project
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          if [ -f Darkman-Browser-Project.zip ]; then
+            unzip -o Darkman-Browser-Project.zip -d .
+            rm Darkman-Browser-Project.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "Extract Darkman Browser project"
+              git push
+            fi
+          fi
